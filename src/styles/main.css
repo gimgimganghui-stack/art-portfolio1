@@ -1,0 +1,531 @@
+:root {
+  --bg: #0a0a0a;
+  --text: #f0f0f0;
+  --accent: #ff3e3e; /* Sophisticated Crimson */
+  --secondary-bg: #151515;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='light'] {
+  --bg: #fafafa;
+  --text: #1a1a1a;
+  --accent: #e63946;
+  --secondary-bg: #f0f0f0;
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.6s var(--ease);
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* MassArt Style Elastic Cursor */
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent);
+  opacity: 0.5;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), opacity 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.cursor-trail.hovering {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(0, 229, 255, 0.1);
+  border-color: transparent;
+  opacity: 0.8;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  transition: clip-path 1s var(--ease);
+  clip-path: inset(0 0 0 0);
+}
+
+.preloader.hidden {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* 1. Digital Scroll Glitch Effect */
+.glitch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: linear-gradient(
+    rgba(0, 229, 255, 0.05) 50%,
+    transparent 50%
+  );
+  background-size: 100% 4px;
+}
+
+.glitch-active {
+  opacity: 1;
+}
+
+/* 4. Vertical Scanner Image Effect */
+.scanner-container {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  border-radius: 4px;
+}
+
+.scanner-base {
+  display: block;
+  width: 100%;
+  filter: brightness(0.8) contrast(1.1);
+  transition: filter 0.5s var(--ease);
+}
+
+.scanner-container:hover .scanner-base {
+  filter: brightness(1) contrast(1);
+}
+
+.scanner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.1s linear;
+}
+
+.scanner-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scanner-container:hover .scanner-line {
+  opacity: 1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4vw;
+  z-index: 1000;
+  transition: all 0.4s var(--ease);
+  mix-blend-mode: difference;
+}
+
+.navbar.scrolled {
+  padding: 1.2rem 4vw;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  mix-blend-mode: normal;
+}
+
+[data-theme='light'] .navbar.scrolled {
+  background: rgba(250, 250, 250, 0.8);
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s var(--ease);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.lang-select {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.lang-select:hover {
+  opacity: 1;
+}
+
+.logo-container {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo-noah {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-style: italic;
+}
+
+.logo-kim {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  opacity: 0.6;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text);
+  opacity: 0.5;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.nav-links a:hover, .nav-links a.active {
+  opacity: 1;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Mixed Layout Utilities */
+.section-padding { padding: 8vw 6vw; }
+
+/* Witty Typography */
+.huge-text {
+  font-family: var(--font-display);
+  font-size: 20vw;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  position: absolute;
+  z-index: -1;
+  opacity: 0.03;
+  white-space: nowrap;
+  pointer-events: none;
+  font-style: italic;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.8em;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+/* 3D Perspective & Overlap */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s var(--ease);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Asymmetric Gallery */
+.hybrid-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+.grid-item {
+  position: relative;
+  transition: transform 1.2s var(--ease);
+}
+
+.grid-item img, .grid-item video {
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+}
+
+/* Multimedia Frame */
+.video-container {
+  background: #111;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-color);
+}
+
+/* Fixed Social Sidebar */
+.social-sidebar {
+  position: fixed;
+  left: 3vw;
+  bottom: 3vw;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 1000;
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  fill: var(--text);
+  transition: all 0.4s var(--ease);
+  opacity: 0.4;
+}
+
+.social-icon:hover {
+  opacity: 1;
+  transform: scale(1.2);
+  fill: var(--accent);
+}
+
+/* Marquee */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 2rem 0;
+}
+
+.marquee-content {
+  display: flex;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Responsive Design Optimization */
+@media (max-width: 1024px) {
+  .huge-text { font-size: 25vw; }
+  .nav-links { gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  body { cursor: default; }
+  .cursor-dot, .cursor-trail { display: none; }
+  
+  .section-padding { padding: 12vw 8vw; }
+  
+  .logo-noah { font-size: 1.8rem; }
+  
+  .hybrid-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+}
+
+/* 5. Contact & Form Styling */
+.contact-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.contact-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+}
+
+.contact-link:hover::after {
+  width: 100%;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+  border-bottom: 1px solid var(--accent) !important;
+}
+
+/* 6. Responsive Design Optimization */
+@media (max-width: 1024px) {
+  .huge-text { font-size: 20vw; }
+  .nav-links { gap: 2rem; }
+  .hybrid-grid { gap: 4rem 2rem; }
+}
+
+@media (max-width: 768px) {
+  body { cursor: default; }
+  .cursor-dot, .cursor-trail { display: none; }
+  
+  .mobile-menu-toggle { display: block; }
+
+  .nav-links {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transform: translateX(100%);
+    transition: transform 0.5s var(--ease);
+    z-index: 1000;
+  }
+
+  .nav-links.mobile-open {
+    transform: translateX(0);
+  }
+
+  .nav-links li {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .nav-links a {
+    font-size: 1.5rem !important;
+  }
+  
+  .hero h1 { fontSize: 12vw !important; }
+  
+  .hybrid-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+  }
+  
+  .grid-item {
+    grid-column: 1 / -1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 2rem;
+  }
+  
+  .contact-page .content, .contact-page > div {
+    grid-template-columns: 1fr !important;
+    gap: 4rem !important;
+  }
+  
+  .section-padding { padding: 15vw 8vw; }
+  
+  .project-detail header {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .about-page div {
+    grid-template-columns: 1fr !important;
+  }
+
+  .huge-text { display: none; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 3rem !important; }
+  .logo-noah { font-size: 1.4rem; }
+  .logo-kim { font-size: 0.6rem; }
+}
